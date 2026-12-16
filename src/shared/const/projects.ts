@@ -47,7 +47,7 @@ const projects: Projects = {
     spotify: {
         id: 2,
         title: 'player',
-        description: 'A Spotify clone built with Next.js, offering a similar user experience to the original Spotify platform. This project integrates with the Spotify Web API to provide music streaming, playlists, and user interaction features.',
+        description: 'A Spotify clone built with React and Vite, offering a similar user experience to the original Spotify platform. This project integrates with the Spotify Web API to provide music streaming, playlists, and user interaction features.',
         links: [
             defaultLinks.github(links.spotifyGithub),
             defaultLinks.preview(links.spotify),
@@ -77,7 +77,7 @@ const projects: Projects = {
     portfolio: {
         id: 3,
         title: 'portfolio',
-        description: 'A portfolio application built with Vue and modern UI animations.,',
+        description: 'A portfolio application built with Vue and modern UI animations.',
         links: [
             defaultLinks.github(links.portfolioGithub),
         ],

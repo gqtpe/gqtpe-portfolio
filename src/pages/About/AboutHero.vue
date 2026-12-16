@@ -13,7 +13,7 @@
         <div class="absolute bottom-[-10%] md:top-[-10%] left-[-10%]">
           <RotatingText
               id="rotating-text"
-              text="FRONTEND * DEVELOPER * 2026 * "
+              text="SOFTWARE * ENGINEER * 2026 * "
               :spin-duration="5"
               on-hover="slowDown"
               class-name="z-[15]"

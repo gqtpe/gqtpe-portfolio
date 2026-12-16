@@ -20,7 +20,7 @@ const projects = [
     slug: 'spotify',
     title: 'player',
     description:
-      'A Spotify clone built with Next.js, offering a similar user experience to the original Spotify platform. This project integrates with the Spotify Web API to provide music streaming, playlists, and user interaction features.',
+      'A Spotify clone built with React and Vite, offering a similar user experience to the original Spotify platform. This project integrates with the Spotify Web API to provide music streaming, playlists, and user interaction features.',
     pills: [
       'react', 'open-auth-v2', 'typescript', 'ES', 'spotify-dashboard', 'scss',
       'storybook', 'intersection-observer', 'toasts', 'vite', 'custom-hooks',
@@ -32,7 +32,7 @@ const projects = [
     _id: 'project-portfolio',
     slug: 'portfolio',
     title: 'portfolio',
-    description: 'A portfolio application built with Vue and modern UI animations.,',
+    description: 'A portfolio application built with Vue and modern UI animations.',
     pills: ['vue', 'vue-router', 'matter-js', 'vueuse/motion', 'tailwind', 'typescript', 'splidejs'],
   },
 ]

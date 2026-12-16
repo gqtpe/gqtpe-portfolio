@@ -37,11 +37,18 @@ const aboutPage: AboutPage = {
         icons: socials,
         hero: "i'm Nursain Temirtas",
         subtitles: [
-            "I am a Front-end Developer focused on building clean,"," high-performance, and scalable user interfaces."," My expertise lies within the React and Vue.js ecosystems, allowing me to approach project architecture with flexibility and", "precision. I have hands-on experience developing seamless SPAs using Next.js and integrating front-end layers", "with Laravel via Inertia.js to deliver robust web applications.",
-
-            "My toolkit includes a wide range of UI solutions, from utility-first Tailwind CSS and Shadcn UI to comprehensive", "component libraries such as Material UI,"," Element Plus, Chakra UI, and Ant Design. I place a strong emphasis on", "state management, effectively leveraging"," Zustand, TanStack Query, and Redux (including Redux Toolkit) to", "handle complex business logic and data synchronization.",
-
-            "I view technology as a means to solve problems, which is why I am not confined to a single stack."," I adapt quickly to new frameworks and am always ready to jump into different tech environments to support the team whenever needed."," My background in electronics and engineering design has instilled in me a systematic mindset,", "enabling me to dissect complex systems and find optimal solutions rapidly."],
+            "Full-stack developer (Software Engineer) with a focus on frontend.",
+            " Stack: Vue 3, Nuxt, React, TypeScript, Python/FastAPI, Node.js, Laravel, PostgreSQL.",
+            "I have built production products from scratch:",
+            " an online academy website on Nuxt SSR and an ecosystem admin panel of almost 100k lines of code.",
+            "I learn fast: I came from frontend, then mastered backend with FastAPI",
+            " and now solely maintain a service with payments and 1C and LMS integrations.",
+            " I own the result: I take tasks to production, fix bugs myself",
+            "and don't wait for someone else to pick them up.",
+            "I pay attention to security (OAuth2, JWT, RBAC) and testing.",
+            " I use AI systematically in my work: Claude Code, agents, MCP,",
+            "and I write skills for the team.",
+        ],
         //todo: russian switch i18
     //     Я Front-end разработчик, который специализируется на создании чистых, производительных и масштабируемых интерфейсов. В моей работе я опираюсь на глубокое понимание экосистем React и Vue.js, что позволяет мне гибко подходить к архитектуре каждого проекта. Я имею опыт разработки бесшовных SPA на Next.js и интеграции фронтенда с Laravel через Inertia.js, создавая быстрые и надежные веб-приложения.
     //
@@ -52,36 +59,33 @@ const aboutPage: AboutPage = {
             experience: [
                 {
                     id: crypto.randomUUID(),
-                    title: "Freelance",
-                    period: "May 2024 - Jan 2025",
-                    body: "Frontend Developer\n" +
-                        "• Developed responsive UI layouts from Figma with a focus on pixel-perfect implementation.\n" +
-                        "• Built interactive interfaces using modern animation libraries and CSS transitions.\n" +
-                        "• Initialized and configured project architectures from scratch (Vite, TypeScript).\n" +
-                        "• Optimized client-side performance and asset loading for better Core Web Vitals.\n" +
-                        "• Ensured code reliability by writing modular and unit tests."
+                    title: "SaaS Platform (NDA)",
+                    period: "May 2025 - Present",
+                    body: "Full-stack Developer\n" +
+                        "• Microservice ecosystem for accountants (~5M users a year): Vue 3, Nuxt 4, TypeScript, Python/FastAPI, PostgreSQL, Redis, Celery, gRPC, Docker\n" +
+                        "• Online academy frontend (Nuxt 4 SSR), from scratch as the sole developer: catalog, cart with promo codes, card and invoice payments, user account, ~420 Vitest tests\n" +
+                        "• Online academy backend (FastAPI), solely maintaining: 171 endpoints, promotions, checkout, idempotent payments, 1C and LMS integrations, 649 pytest tests\n" +
+                        "• Ecosystem admin panel (Vue 3 + TypeScript) from scratch: 86 pages, 7 feature modules, JWT auth, typed RBAC, ~3,900 tests\n" +
+                        "• SSO frontend: OTP sign-in, registration, password recovery, CSRF and open-redirect protection"
                 },
                 {
                     id: crypto.randomUUID(),
-                    title: "G108 Cargo",
-                    period: "Apr 2025 - Aug 2025",
-                    body: "Frontend Developer\n" +
-                        "• Engineered complex data-driven features using TanStack Query for efficient server-state management.\n" +
-                        "• Implemented secure user authorization and authentication flows via OAuth2 and Keycloak.\n" +
-                        "• Leveraged comprehensive UI kits (Ant Design/Element Plus) to accelerate internal tool development.\n" +
-                        "• Integrated RESTful APIs with strict TypeScript typing to ensure end-to-end data integrity.\n" +
-                        "• Optimized application performance through code-splitting and efficient re-render patterns."
+                    title: "Freelance / Subcontract",
+                    period: "Apr 2025 - Present",
+                    body: "Full-stack Developer\n" +
+                        "• B2B real estate platform (Laravel, React + Inertia SSR, PostgreSQL/PostGIS): entire frontend, faceted search with maps, Stripe plans, step-by-step object editor, LLM price-list import UI\n" +
+                        "• Omvo, AI sales assistant SaaS for WhatsApp (NestJS, React, MobX): storefront, product admin, transactional email\n" +
+                        "• Media website (Next.js, headless WordPress): email, Google and Facebook OAuth authentication, landing page\n" +
+                        "• Kids products catalog (Vue 3 + Supabase): built solo from scratch, admin CRUD, Vercel deploy"
                 },
                 {
                     id: crypto.randomUUID(),
-                    title: "Project-based / Freelance",
-                    period: "Aug 2025 - Present",
+                    title: "Cargo 108 / OV Digital",
+                    period: "Dec 2024 - Apr 2025",
                     body: "Frontend Developer\n" +
-                        "• Building robust web applications using Laravel, Inertia.js, and React for seamless full-stack integration.\n" +
-                        "• Implementing scalable state management solutions using Zustand and Redux Toolkit.\n" +
-                        "• Developing modular UI components with Tailwind CSS and Shadcn UI for high reusability.\n" +
-                        "• Migrating legacy features to modern stacks while maintaining system stability and performance.\n" +
-                        "• Collaborating on system architecture to support complex business logic and real-time data synchronization."
+                        "• Cargo 108: migrated the logistics app from legacy code to a Vue 3 + TypeScript SPA\n" +
+                        "• OV Digital: landing pages with React + GSAP, Core Web Vitals optimization (PageSpeed 90+)\n" +
+                        "• Deployed an SMTP server with DKIM/SPF for email delivery"
                 },
             ],
             education: [
@@ -89,7 +93,19 @@ const aboutPage: AboutPage = {
                     id: crypto.randomUUID(),
                     title: "NKZU",
                     period: "sep. 2022 - may. 2026",
-                    body: "Bachelor’s degree in Informatics Engineering.\nGPA:3.2\n Gained expertise in engineering and computational mathematics with a specialization in computation, focusing on numerical methods, optimization algorithms, data analysis, and mathematical modeling, alongside a strong foundation in networking basics (OSI model, routing, switching), low-level programming fundamentals (C and Assembly basics), and higher mathematics including linear algebra, calculus, probability, and statistics.",
+                    body: "Bachelor’s degree in Information and Communication Technologies.\nGPA:3.2\n Gained expertise in engineering and computational mathematics with a specialization in computation, focusing on numerical methods, optimization algorithms, data analysis, and mathematical modeling, alongside a strong foundation in networking basics (OSI model, routing, switching), low-level programming fundamentals (C and Assembly basics), and higher mathematics including linear algebra, calculus, probability, and statistics.",
+                },
+                {
+                    id: crypto.randomUUID(),
+                    title: "javascript.ninja",
+                    period: "2025",
+                    body: "Effective TypeScript course (Fullstack track)."
+                },
+                {
+                    id: crypto.randomUUID(),
+                    title: "Ulbi TV",
+                    period: "2023",
+                    body: "Advanced Frontend course."
                 },
                 {
                     id: crypto.randomUUID(),
@@ -103,7 +119,7 @@ const aboutPage: AboutPage = {
     stack: aboutSVGs,
     languages: [
         {name: "Kazakh", level: "Native", value: 100},
-        {name: "Russian", level: "Native", value: 100},
+        {name: "Russian", level: "Fluent (C1)", value: 90},
         {name: "English", level: "Professional (B2)", value: 75},
     ]
 }
