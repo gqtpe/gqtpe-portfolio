@@ -1,6 +1,6 @@
 # GQTPE — Nursain Temirtas
 
-> Portfolio of Nursain Temirtas (GQTPE), a Front-end Developer building clean, high-performance interfaces with React and Vue.js.
+> Portfolio of Nursain Temirtas (GQTPE), a Software Engineer focused on frontend with full-stack experience: Vue, Nuxt, React, TypeScript, Python/FastAPI, Node.js.
 
 ## Pages
 
@@ -9,8 +9,14 @@
 - [Projects](https://gqtpe-portfolio.vercel.app/projects): List of featured projects.
 - [Contacts](https://gqtpe-portfolio.vercel.app/contacts): Contact form.
 
+## Experience
+
+- SaaS Platform (NDA): Full-stack Developer, May 2025 – Present
+- Freelance / Subcontract: Full-stack Developer, Apr 2025 – Present
+- Cargo 108 / OV Digital: Frontend Developer, Dec 2024 – Apr 2025
+
 ## Projects
 
-- [Spotify clone](https://gqtpe-portfolio.vercel.app/project/spotify): Music player built with the Spotify Web API.
+- [Spotify clone](https://gqtpe-portfolio.vercel.app/project/spotify): Music player built with React and Vite on the Spotify Web API.
 - [Trello clone](https://gqtpe-portfolio.vercel.app/project/trello): Task-management pet project.
 - [Portfolio](https://gqtpe-portfolio.vercel.app/project/portfolio): This site, built with Vue.

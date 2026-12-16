@@ -25,7 +25,7 @@ const projectCards: Card[] = [
     {
         img: '/02hero.jpg',
         title: 'Trello',
-        subtitle: 'react2',
+        subtitle: 'Task management app with user authorization',
         icon: "co-trello",
         path:'/project/trello',
         year: 2024,
@@ -35,22 +35,12 @@ const projectCards: Card[] = [
     {
         img: '/04hero.jpg',
         title: 'Portfolio',
-        subtitle: 'react3',
+        subtitle: 'Personal portfolio built with Vue, Sanity CMS and custom animations',
         icon: "bi-file-earmark-person",
         path: '/project/portfolio',
         year: 2025,
         category: "Web Design",
         id: generateUID('project-card'),
-    },
-    {
-        img: '/03hero.jpg',
-        title: 'socila',
-        subtitle: 'react4',
-        icon: 'md-people-round',
-        path: '/project/socila',
-        year: 2023,
-        category: "Web Design",
-        id: generateUID('project-card')
     }
 ]
 export default projectCards

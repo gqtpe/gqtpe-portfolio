@@ -5,7 +5,7 @@ const doc = {
   _id: 'homeInfo',
   _type: 'homeInfo',
   heroTitle: 'gqtpe',
-  heroSubtitle: 'front-end developer',
+  heroSubtitle: 'software engineer',
   heroBadges: ['Welcome', 'Est. 2025'],
   whoAmITitle: 'who i am?',
 }

@@ -99,7 +99,6 @@ export interface LogoLoopProps {
 }
 
 const ANIMATION_CONFIG = {
-  SMOOTH_TAU: 0.25,
   // Для бесшовной прокрутки достаточно перекрыть вьюпорт плюс одну копию,
   // которая уезжает за край. Запас в 2 копии давал лишнюю сотню <img> на /about.
   MIN_COPIES: 2,
@@ -128,10 +127,6 @@ const seqHeight = ref<number>(0);
 const copyCount = ref<number>(ANIMATION_CONFIG.MIN_COPIES);
 const isHovered = ref<boolean>(false);
 
-let rafRef: number | null = null;
-let lastTimestampRef: number | null = null;
-const offsetRef = ref(0);
-const velocityRef = ref(0);
 
 const isVertical = computed(() => props.direction === 'up' || props.direction === 'down');
 
@@ -278,64 +273,52 @@ const setupImageLoader = () => {
   };
 };
 
+// Движение — CSS-анимация, а не rAF-цикл: compositor крутит transform сам,
+// без пересчёта стилей и перерисовки ~сотни <img> на каждом кадре в main thread.
+// Именно этот цикл давал подтормаживание скролла при переходе на /about.
+const KEYFRAMES_ID = 'logoloop-keyframes';
+const ensureKeyframes = () => {
+  if (typeof document === 'undefined' || document.getElementById(KEYFRAMES_ID)) return;
+  const style = document.createElement('style');
+  style.id = KEYFRAMES_ID;
+  style.textContent =
+    '@keyframes logoloop-x{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1*var(--logoloop-seq)),0,0)}}' +
+    '@keyframes logoloop-y{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-1*var(--logoloop-seq)),0)}}';
+  document.head.appendChild(style);
+};
+
+const applyPlayState = () => {
+  const track = trackRef.value;
+  if (!track) return;
+  // Пауза на ховере (hoverSpeed 0 / pauseOnHover). Иные hoverSpeed CSS-анимация
+  // не поддерживает — тогда лента просто продолжает ехать.
+  const paused = isHovered.value && effectiveHoverSpeed.value === 0;
+  track.style.animationPlayState = paused ? 'paused' : 'running';
+};
+
 const startAnimationLoop = () => {
   const track = trackRef.value;
   if (!track) return () => {};
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
   const seqSize = isVertical.value ? seqHeight.value : seqWidth.value;
+  const velocity = targetVelocity.value;
 
-  if (seqSize > 0) {
-    offsetRef.value = ((offsetRef.value % seqSize) + seqSize) % seqSize;
-    track.style.transform = isVertical.value
-      ? `translate3d(0, ${-offsetRef.value}px, 0)`
-      : `translate3d(${-offsetRef.value}px, 0, 0)`;
-  }
-
-  if (prefersReduced) {
+  if (prefersReduced || seqSize <= 0 || velocity === 0) {
+    track.style.animation = 'none';
     track.style.transform = 'translate3d(0, 0, 0)';
-    return () => {
-      lastTimestampRef = null;
-    };
+    return () => {};
   }
 
-  const animate = (timestamp: number) => {
-    if (lastTimestampRef === null) lastTimestampRef = timestamp;
-
-    const deltaTime = Math.max(0, timestamp - lastTimestampRef) / 1000;
-    lastTimestampRef = timestamp;
-
-    const target =
-      isHovered.value && effectiveHoverSpeed.value !== undefined ? effectiveHoverSpeed.value : targetVelocity.value;
-
-    const easingFactor = 1 - Math.exp(-deltaTime / ANIMATION_CONFIG.SMOOTH_TAU);
-    velocityRef.value += (target - velocityRef.value) * easingFactor;
-
-    const currentSeqSize = isVertical.value ? seqHeight.value : seqWidth.value;
-
-    if (currentSeqSize > 0) {
-      let nextOffset = offsetRef.value + velocityRef.value * deltaTime;
-      nextOffset = ((nextOffset % currentSeqSize) + currentSeqSize) % currentSeqSize;
-      offsetRef.value = nextOffset;
-
-      track.style.transform = isVertical.value
-        ? `translate3d(0, ${-offsetRef.value}px, 0)`
-        : `translate3d(${-offsetRef.value}px, 0, 0)`;
-    }
-
-    rafRef = requestAnimationFrame(animate);
-  };
-
-  rafRef = requestAnimationFrame(animate);
+  ensureKeyframes();
+  track.style.transform = '';
+  track.style.setProperty('--logoloop-seq', `${seqSize}px`);
+  track.style.animation = `${isVertical.value ? 'logoloop-y' : 'logoloop-x'} ${seqSize / Math.abs(velocity)}s linear infinite ${velocity < 0 ? 'reverse' : 'normal'}`;
+  applyPlayState();
 
   return () => {
-    if (rafRef !== null) {
-      cancelAnimationFrame(rafRef);
-      rafRef = null;
-    }
-    lastTimestampRef = null;
+    track.style.animation = 'none';
   };
 };
 
@@ -374,7 +357,10 @@ watch(
   { deep: true }
 );
 
-watch([() => props.speed, () => props.direction, () => props.hoverSpeed, () => props.pauseOnHover], () => {
+watch(isHovered, applyPlayState);
+
+// Ширина последовательности известна только после замера — перезапускаем анимацию с ней.
+watch([seqWidth, seqHeight, () => props.speed, () => props.direction, () => props.hoverSpeed, () => props.pauseOnHover], () => {
   cleanupAnimation?.();
   cleanupAnimation = startAnimationLoop();
 });
