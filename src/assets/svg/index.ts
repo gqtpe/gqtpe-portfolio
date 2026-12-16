@@ -39,6 +39,24 @@ import godaddy from "./about/godaddy.svg";
 import supabase from "./about/supabase.svg";
 import mockoon from "./about/mockoon.svg";
 import elementplus from "./about/elementplus.svg";
+import nuxt from "./about/nuxt.svg";
+import nextjs from "./about/nextdotjs.svg";
+import python from "./about/python.svg";
+import fastapi from "./about/fastapi.svg";
+import postgresql from "./about/postgresql.svg";
+import redis from "./about/redis.svg";
+import nestjs from "./about/nestjs.svg";
+import laravel from "./about/laravel.svg";
+import php from "./about/php.svg";
+import celery from "./about/celery.svg";
+import sqlalchemy from "./about/sqlalchemy.svg";
+import jest from "./about/jest.svg";
+import vitest from "./about/vitest.svg";
+import pytest from "./about/pytest.svg";
+import claude from "./about/claude.svg";
+import mcp from "./about/modelcontextprotocol.svg";
+import mobx from "./about/mobx.svg";
+import fastify from "./about/fastify.svg";
 
 const aboutSVGs = [
     html,
@@ -75,6 +93,24 @@ const aboutSVGs = [
     gitlab,
     godaddy,
     mockoon,
+    nuxt,
+    nextjs,
+    python,
+    fastapi,
+    postgresql,
+    redis,
+    nestjs,
+    laravel,
+    php,
+    celery,
+    sqlalchemy,
+    jest,
+    vitest,
+    pytest,
+    claude,
+    mcp,
+    mobx,
+    fastify,
 ]
 
 const footerSVGs = {
